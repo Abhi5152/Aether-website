@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aetheria — Beyond the Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=ttY2skj9fIZEzhgdVYfVD2-fjog8Ga39ofSSbMd5YqmRVYLKnKV54R2rf3HglCf_zsKAIPO2i0o2IhRmgVh0eX9JEDiHFHsoSBDW1n80mWyPZztq72StqqqNy95mZLGa4jP69vIOWCm7gZMx6bG1DIg8bG_wMj7XoODBwn_pD3JWUeq9umu55NPR6-dpV36pYYhgfZcDiblVNPM3wO4FNaO1v-QAJS6VL7WvEpIG9iV2uqKsV2XQ3pSX9TlMTPypUs0cnVs90i8gyf77-JPYx50cT_-V-57zwieuEuaPueUd0bXNZKjiq-auQZCqeD-JaM1FHadRTRVi1N0WjofUn6FsFY8CXGX79wKayB9rJnE1_VeIY9Mh4IBn-1lKrtdcW0qP2ALZf_lzXWzg4aO8KBgKNIFeVVZdcMG4x0xKLjNAbR9NXq8VoWvW16_NQ0jxpJisIJjNUtOcKuJhAtdE0ht1XRJPwT9L4UgZ3MF8kXCkYdsQfiAb0TYERiKYWAXq1o-ww4MhMo9SC-jqxasSPKTzR43NxU6H3VHTTC9McgNMYunZgUkvUcl4JHF-wm-I3E17NHoNNuiU7vAZ92uP1eFpbS7VfpIhmjmVwv8VF9A0mjY8zPnGj78MXAGaqXzeY7C9Wv2SPgDDXOhHxfqPq2AMUQLv9GwZzpoEnUQ0bvH2HeZJckebD-pT6gkD3VD6" charset="UTF-8"></script><script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        heading: ['"Instrument Serif"', 'serif'],
+        body: ['Barlow', 'sans-serif'],
+      },
+      borderRadius: { DEFAULT: '9999px' },
+    },
+  },
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; color: #fff; font-family: 'Barlow', sans-serif; overflow-x: hidden; cursor: none; }
+  
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  .lenis.lenis-smooth iframe { pointer-events: none; }
+
+  /* Custom Cursor */
+  #cursor-dot {
+    position: fixed; top: 0; left: 0; width: 6px; height: 6px;
+    background: #fff; border-radius: 50%; pointer-events: none;
+    transform: translate(-50%, -50%); z-index: 10000;
+  }
+  #cursor-ring {
+    position: fixed; top: 0; left: 0; width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.4); border-radius: 50%; pointer-events: none;
+    transform: translate(-50%, -50%); z-index: 9999;
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+  body:hover #cursor-dot, body:hover #cursor-ring { opacity: 1; }
+  .cursor-hover #cursor-ring { width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-color: transparent; }
+
+  /* Ambient Orbs */
+  .ambient-orb {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+    filter: blur(100px); opacity: 0.4; mix-blend-mode: screen;
+  }
+  .orb-1 { width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(60,40,120,0.4) 0%, transparent 70%); top: -10vw; left: -10vw; animation: floatOrb 20s ease-in-out infinite alternate; }
+  .orb-2 { width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(20,60,100,0.3) 0%, transparent 70%); bottom: -20vw; right: -10vw; animation: floatOrb 25s ease-in-out infinite alternate-reverse; }
+
+  @keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(10vw, 5vw) scale(1.1); }
+  }
+
+  /* Magnetic button & shine */
+  .magnetic { display: inline-block; position: relative; transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .btn-shine { position: relative; overflow: hidden; }
+  .btn-shine::after {
+    content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: skewX(-20deg); transition: left 0.5s ease;
+  }
+  .btn-shine:hover::after { left: 150%; }
+
+  .liquid-glass {
+    background: rgba(255,255,255,0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .liquid-glass-strong {
+    background: rgba(255,255,255,0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border: none;
+    box-shadow: 4px 4px 4px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass-strong::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.2) 20%, rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0) 60%, rgba(255,255,255,0.2) 80%, rgba(255,255,255,0.5) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .film-grain {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 9999; opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+    z-index: 1;
+  }
+  .text-glow {
+    text-shadow: 0 0 60px rgba(255,255,255,0.08), 0 0 120px rgba(255,255,255,0.04);
+  }
+  .marquee-track {
+    display: flex;
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .corner-accent {
+    position: absolute; width: 60px; height: 60px;
+    border: 1px solid rgba(255,255,255,0.08); pointer-events: none;
+  }
+  .corner-accent.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+  .corner-accent.tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+  .corner-accent.bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+  .corner-accent.br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+  /* Entrance animations */
+  .fade-in {
+    opacity: 0; transform: translateY(20px); filter: blur(10px);
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); filter: blur(0px); }
+  }
+  .blur-word {
+    display: inline-block; opacity: 0; filter: blur(10px); transform: translateY(50px);
+    animation: blurWord 0.7s ease-out forwards;
+  }
+  @keyframes blurWord {
+    0% { opacity: 0; filter: blur(10px); transform: translateY(50px); }
+    50% { opacity: 0.5; filter: blur(5px); transform: translateY(-5px); }
+    100% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+  }
+  .stagger-1 { animation-delay: 0.2s; }
+  .stagger-2 { animation-delay: 0.4s; }
+  .stagger-3 { animation-delay: 0.6s; }
+  .stagger-4 { animation-delay: 0.8s; }
+  .stagger-5 { animation-delay: 1.0s; }
+  .stagger-6 { animation-delay: 1.2s; }
+  .stagger-7 { animation-delay: 1.4s; }
+
+  .hover-scale { transition: transform 0.3s ease; }
+  .hover-scale:hover { transform: scale(1.05); }
+  .card-hover { transition: transform 0.5s ease; }
+  .card-hover:hover { transform: scale(1.02); }
+
+  .scroll-reveal {
+    opacity: 0; transform: translateY(40px); filter: blur(12px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .scroll-reveal.visible {
+    opacity: 1; transform: translateY(0); filter: blur(0px);
+  }
+</style>
+</head>
+<body>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<div class="ambient-orb orb-1"></div>
+<div class="ambient-orb orb-2"></div>
+<div class="film-grain"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav id="navbar" class="fixed top-4 left-0 right-0 z-50 px-8 lg:px-16 transition-all duration-500">
+  <div class="flex items-center justify-between">
+    <div class="w-fit h-12 px-6 rounded-full liquid-glass flex items-center justify-center">
+      <span class="font-heading italic text-white text-xl tracking-wide">voyage</span>
+    </div>
+    <div class="hidden lg:flex items-center liquid-glass rounded-full px-1.5 py-1.5">
+      <a href="#" class="px-3 py-2 text-sm font-medium text-white/90 font-body hover:text-white transition-colors interactable">Home</a>
+      <a href="#" class="px-3 py-2 text-sm font-medium text-white/90 font-body hover:text-white transition-colors interactable">Voyages</a>
+      <a href="#" class="px-3 py-2 text-sm font-medium text-white/90 font-body hover:text-white transition-colors interactable">Worlds</a>
+      <a href="#" class="px-3 py-2 text-sm font-medium text-white/90 font-body hover:text-white transition-colors interactable">Innovation</a>
+      <a href="#" class="px-3 py-2 text-sm font-medium text-white/90 font-body hover:text-white transition-colors interactable">Plan Launch</a>
+      <button class="ml-2 bg-white text-black rounded-full px-4 py-2 text-sm font-medium font-body flex items-center gap-1.5 transition-colors whitespace-nowrap magnetic btn-shine interactable">
+        Claim a Spot
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </button>
+    </div>
+    <div class="w-12 h-12 invisible"></div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="relative min-h-screen bg-black overflow-hidden">
+  <!-- Background Video -->
+  <div class="absolute left-1/2 top-0 -translate-x-1/2 z-0" style="width:120%; height:120%;">
+    <video id="hero-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_080021_d598092b-c4c2-4e53-8e46-94cf9064cd50.mp4" 
+      autoplay muted playsinline preload="auto" 
+      class="object-cover object-top" 
+      style="width:100%; height:100%; opacity:0;"></video>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="corner-accent tl hidden lg:block"></div>
+  <div class="corner-accent tr hidden lg:block"></div>
+  <div class="corner-accent bl hidden lg:block"></div>
+  <div class="corner-accent br hidden lg:block"></div>
+
+  <div id="hero-content" class="relative z-10 flex flex-col min-h-screen">
+    <div class="flex-1 flex flex-col items-center justify-center pt-24 px-4">
+
+      <!-- Badge -->
+      <div class="fade-in stagger-2 liquid-glass rounded-full flex items-center gap-2 mb-8">
+        <span class="bg-white text-black px-3 py-1 text-xs font-semibold rounded-full font-body">New</span>
+        <span class="text-sm text-white/90 pr-3 font-body">Maiden Crewed Voyage to Mars Arrives 2026</span>
+      </div>
+
+      <!-- Headline -->
+      <p class="flex flex-wrap justify-center text-6xl md:text-7xl lg:text-[5.5rem] font-heading italic text-white leading-[0.8] max-w-2xl text-center tracking-[-4px] text-glow" style="row-gap:0.1em;">
+        <span class="blur-word stagger-1" style="margin-right:0.28em;">Venture</span>
+        <span class="blur-word stagger-2" style="margin-right:0.28em;">Past</span>
+        <span class="blur-word stagger-3" style="margin-right:0.28em;">Our</span>
+        <span class="blur-word stagger-4" style="margin-right:0.28em;">Sky</span>
+        <span class="blur-word stagger-5" style="margin-right:0.28em;">Across</span>
+        <span class="blur-word stagger-6" style="margin-right:0.28em;">the</span>
+        <span class="blur-word stagger-7" style="margin-right:0.28em;">Universe</span>
+      </p>
+
+      <!-- Subheading -->
+      <div class="fade-in stagger-5 mt-4 text-center">
+        <p class="text-sm md:text-base text-white max-w-2xl font-body font-light leading-tight">
+          Discover the universe in ways once unimaginable. Our pioneering vessels and breakthrough engineering bring deep-space exploration within reach — secure and extraordinary.
+        </p>
+      </div>
+
+      <!-- CTAs -->
+      <div class="fade-in stagger-6 mt-6">
+        <div class="flex items-center gap-6">
+          <button class="liquid-glass-strong rounded-full px-5 py-2.5 text-sm font-medium text-white flex items-center gap-2 magnetic btn-shine interactable">
+            Start Your Voyage
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </button>
+          <button class="flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors font-body interactable">
+            View Liftoff
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="fade-in stagger-7 mt-8">
+        <div class="flex items-stretch gap-4">
+          <div class="liquid-glass p-5 w-[220px] rounded-[1.25rem] flex flex-col">
+            <svg class="w-7 h-7 text-white mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="text-4xl font-heading italic text-white tracking-[-1px] leading-none">34.5 Min</span>
+            <span class="text-xs text-white font-body font-light mt-2">Average Videos Watch Time</span>
+          </div>
+          <div class="liquid-glass p-5 w-[220px] rounded-[1.25rem] flex flex-col">
+            <svg class="w-7 h-7 text-white mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="text-4xl font-heading italic text-white tracking-[-1px] leading-none">2.8B+</span>
+            <span class="text-xs text-white font-body font-light mt-2">Users Across the Globe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partners -->
+    <div class="fade-in pb-8" style="animation-delay:1.5s;">
+      <div class="flex flex-col items-center gap-4">
+        <div class="liquid-glass rounded-full px-3.5 py-1">
+          <span class="text-xs font-medium text-white font-body">Collaborating with top aerospace pioneers globally</span>
+        </div>
+        <div class="flex items-center gap-12 md:gap-16">
+          <span class="font-heading italic text-white text-2xl md:text-3xl tracking-tight">Aeon</span>
+          <span class="text-white/30">·</span>
+          <span class="font-heading italic text-white text-2xl md:text-3xl tracking-tight">Vela</span>
+          <span class="text-white/30">·</span>
+          <span class="font-heading italic text-white text-2xl md:text-3xl tracking-tight">Apex</span>
+          <span class="text-white/30">·</span>
+          <span class="font-heading italic text-white text-2xl md:text-3xl tracking-tight">Orbit</span>
+          <span class="text-white/30">·</span>
+          <span class="font-heading italic text-white text-2xl md:text-3xl tracking-tight">Zeno</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<section class="relative py-12 bg-black overflow-hidden border-y border-white/5">
+  <div class="marquee-track">
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Aeon Aerospace</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Vela Dynamics</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Apex Orbital</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Orbit Systems</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Zeno Propulsion</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Nova Frontier</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Helix Industries</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Aeon Aerospace</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Vela Dynamics</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Apex Orbital</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Orbit Systems</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Zeno Propulsion</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Nova Frontier</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+    <span class="flex items-center gap-8 px-8 whitespace-nowrap"><span class="font-heading italic text-white/20 text-4xl md:text-5xl tracking-tight">Helix Industries</span><svg class="w-4 h-4 text-white/10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 13L2 9z"/></svg></span>
+  </div>
+</section>
+
+<!-- ===================== CAPABILITIES ===================== -->
+<section class="relative min-h-screen bg-black overflow-hidden">
+  <video id="cap-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_094631_d30ab262-45ee-4b7d-99f3-5d5848c8ef13.mp4" 
+    autoplay muted playsinline preload="auto" 
+    class="absolute inset-0 w-full h-full object-cover z-0"
+    style="opacity:0;"></video>
+  <div class="vignette"></div>
+
+  <div class="relative z-10 px-8 md:px-16 lg:px-20 pt-24 pb-10 flex flex-col min-h-screen">
+    <div class="mb-auto scroll-reveal">
+      <p class="text-sm font-body text-white/80 mb-6">// Capabilities</p>
+      <p class="flex flex-wrap font-heading italic text-white text-6xl md:text-7xl lg:text-[6rem] leading-[0.9] tracking-[-3px] text-glow" style="row-gap:0.1em;">
+        <span class="blur-word stagger-1" style="margin-right:0.28em;">Production</span>
+        <br/>
+        <span class="blur-word stagger-2" style="margin-right:0.28em;">evolved</span>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+      <!-- Card 1 -->
+      <div class="scroll-reveal liquid-glass rounded-[1.25rem] p-6 min-h-[360px] flex flex-col card-hover" style="transition-delay:0.1s;">
+        <div class="flex items-start justify-between gap-4">
+          <div class="w-11 h-11 liquid-glass rounded-[0.75rem] flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21H5Zm1-4h12l-3.75-5-3 4L9 13l-3 4Z"/></svg>
+          </div>
+          <div class="flex flex-wrap justify-end gap-1.5 max-w-[70%]">
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Natural Context</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Photo Realism</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Infinite Settings</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Eco-Vibe</span>
+          </div>
+        </div>
+        <div class="flex-1"></div>
+        <div class="mt-6">
+          <h3 class="font-heading italic text-white text-3xl md:text-4xl tracking-[-1px] leading-none">AI Scenery</h3>
+          <p class="mt-3 text-sm text-white/90 font-body font-light leading-snug max-w-[32ch]">AI analyzes your product to create indistinguishable natural environments — from Icelandic cliffs to misty forests.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="scroll-reveal liquid-glass rounded-[1.25rem] p-6 min-h-[360px] flex flex-col card-hover" style="transition-delay:0.25s;">
+        <div class="flex items-start justify-between gap-4">
+          <div class="w-11 h-11 liquid-glass rounded-[0.75rem] flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6.47 5.76 10H20v8H4V6.47M22 4h-4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.89-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4Z"/></svg>
+          </div>
+          <div class="flex flex-wrap justify-end gap-1.5 max-w-[70%]">
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Scale Fast</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Visual Consistency</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Time Saver</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Ready to Post</span>
+          </div>
+        </div>
+        <div class="flex-1"></div>
+        <div class="mt-6">
+          <h3 class="font-heading italic text-white text-3xl md:text-4xl tracking-[-1px] leading-none">Batch Production</h3>
+          <p class="mt-3 text-sm text-white/90 font-body font-light leading-snug max-w-[32ch]">Style your entire product line in minutes. Create a unified visual identity for catalogues and social media without weeks of retouching.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="scroll-reveal liquid-glass rounded-[1.25rem] p-6 min-h-[360px] flex flex-col card-hover" style="transition-delay:0.4s;">
+        <div class="flex items-start justify-between gap-4">
+          <div class="w-11 h-11 liquid-glass rounded-[0.75rem] flex items-center justify-center">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1Zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7Z"/></svg>
+          </div>
+          <div class="flex flex-wrap justify-end gap-1.5 max-w-[70%]">
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Ray Tracing</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Physical Shadows</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Studio Quality</span>
+            <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Sunlight Sync</span>
+          </div>
+        </div>
+        <div class="flex-1"></div>
+        <div class="mt-6">
+          <h3 class="font-heading italic text-white text-3xl md:text-4xl tracking-[-1px] leading-none">Smart Lighting</h3>
+          <p class="mt-3 text-sm text-white/90 font-body font-light leading-snug max-w-[32ch]">Automatic lighting and material adjustment. Achieve flawless integration with realistic shadows and sunlight.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="relative py-24 bg-black px-8 md:px-16 lg:px-20">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="scroll-reveal text-center" style="transition-delay:0s;">
+        <div class="flex justify-center mb-4 text-white/40">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <span class="text-5xl md:text-6xl font-heading italic text-white tracking-[-2px] text-glow">47+</span>
+        <p class="mt-2 text-xs text-white/50 font-body font-light uppercase tracking-widest">Successful Missions</p>
+      </div>
+      <div class="scroll-reveal text-center" style="transition-delay:0.1s;">
+        <div class="flex justify-center mb-4 text-white/40">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/></svg>
+        </div>
+        <span class="text-5xl md:text-6xl font-heading italic text-white tracking-[-2px] text-glow">12</span>
+        <p class="mt-2 text-xs text-white/50 font-body font-light uppercase tracking-widest">Orbital Stations</p>
+      </div>
+      <div class="scroll-reveal text-center" style="transition-delay:0.2s;">
+        <div class="flex justify-center mb-4 text-white/40">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <span class="text-5xl md:text-6xl font-heading italic text-white tracking-[-2px] text-glow">156</span>
+        <p class="mt-2 text-xs text-white/50 font-body font-light uppercase tracking-widest">Partner Nations</p>
+      </div>
+      <div class="scroll-reveal text-center" style="transition-delay:0.3s;">
+        <div class="flex justify-center mb-4 text-white/40">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <span class="text-5xl md:text-6xl font-heading italic text-white tracking-[-2px] text-glow">0.003</span>
+        <p class="mt-2 text-xs text-white/50 font-body font-light uppercase tracking-widest">Light-Years Reached</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="relative py-24 bg-black px-8 md:px-16 lg:px-20">
+  <div class="max-w-7xl mx-auto">
+    <div class="scroll-reveal mb-16">
+      <p class="text-sm font-body text-white/50 mb-4 uppercase tracking-widest">// Testimonials</p>
+      <h2 class="font-heading italic text-white text-5xl md:text-6xl lg:text-7xl leading-[0.9] tracking-[-3px] text-glow">
+        Voices from<br/>the Void
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="scroll-reveal liquid-glass rounded-[1.25rem] p-8 min-h-[320px] flex flex-col relative overflow-hidden group" style="transition-delay:0.1s;">
+        <div class="shimmer absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="text-white/20 text-6xl font-heading italic leading-none mb-4">"</div>
+          <p class="text-sm text-white/80 font-body font-light leading-relaxed flex-1">The most profound experience of my existence. Looking back at Earth from 400 kilometers changed everything I believed about our place in the cosmos.</p>
+          <div class="mt-6 pt-6 border-t border-white/10">
+            <p class="text-sm font-medium text-white font-body">Elena Voss</p>
+            <p class="text-xs text-white/50 font-body mt-0.5">First civilian orbital artist · Aeon-7</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-reveal liquid-glass rounded-[1.25rem] p-8 min-h-[320px] flex flex-col relative overflow-hidden group" style="transition-delay:0.25s;">
+        <div class="shimmer absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="text-white/20 text-6xl font-heading italic leading-none mb-4">"</div>
+          <p class="text-sm text-white/80 font-body font-light leading-relaxed flex-1">Precision engineering meets poetry. Every detail of the voyage was orchestrated with the care of a master conductor.</p>
+          <div class="mt-6 pt-6 border-t border-white/10">
+            <p class="text-sm font-medium text-white font-body">Marcus Chen</p>
+            <p class="text-xs text-white/50 font-body mt-0.5">Architect & Space Tourist · Vela Prime</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-reveal liquid-glass rounded-[1.25rem] p-8 min-h-[320px] flex flex-col relative overflow-hidden group" style="transition-delay:0.4s;">
+        <div class="shimmer absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="text-white/20 text-6xl font-heading italic leading-none mb-4">"</div>
+          <p class="text-sm text-white/80 font-body font-light leading-relaxed flex-1">I never imagined zero gravity could feel like coming home. The crew made the impossible feel inevitable.</p>
+          <div class="mt-6 pt-6 border-t border-white/10">
+            <p class="text-sm font-medium text-white font-body">Sofia Andersson</p>
+            <p class="text-xs text-white/50 font-body mt-0.5">Biologist & Lunar Pioneer · Apex Horizon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="relative py-32 bg-black px-8 md:px-16 lg:px-20 overflow-hidden">
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+    <div class="w-[600px] h-[600px] rounded-full border border-white/[0.03]"></div>
+    <div class="absolute w-[400px] h-[400px] rounded-full border border-white/[0.05]"></div>
+  </div>
+
+  <div class="relative z-10 max-w-4xl mx-auto text-center">
+    <div class="scroll-reveal">
+      <p class="text-sm font-body text-white/50 mb-6 uppercase tracking-widest">// Begin Your Journey</p>
+    </div>
+    <p class="flex flex-wrap justify-center font-heading italic text-white text-5xl md:text-7xl lg:text-8xl leading-[0.85] tracking-[-4px] mb-8 text-glow" style="row-gap:0.1em;">
+      <span class="blur-word stagger-1" style="margin-right:0.28em;">The</span>
+      <span class="blur-word stagger-2" style="margin-right:0.28em;">Universe</span>
+      <span class="blur-word stagger-3" style="margin-right:0.28em;">Awaits</span>
+      <span class="blur-word stagger-4" style="margin-right:0.28em;">Your</span>
+      <span class="blur-word stagger-5" style="margin-right:0.28em;">Arrival</span>
+    </p>
+    <div class="scroll-reveal" style="transition-delay:0.3s;">
+      <p class="text-base text-white/60 font-body font-light max-w-xl mx-auto mb-10 leading-relaxed">
+        Reserve your place among the stars. Our next expedition departs in Q3 2026. Limited berths available for discerning pioneers.
+      </p>
+    </div>
+    <div class="scroll-reveal flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay:0.5s;">
+      <button class="liquid-glass-strong rounded-full px-8 py-4 text-sm font-medium text-white flex items-center gap-2 magnetic btn-shine interactable">
+        Reserve Your Berth
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </button>
+      <button class="liquid-glass rounded-full px-6 py-4 text-sm font-medium text-white/80 flex items-center gap-2 hover:text-white transition-colors interactable btn-shine">
+        Download Prospectus
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="relative bg-black border-t border-white/5 px-8 md:px-16 lg:px-20 py-16">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+      <div class="md:col-span-2">
+        <div class="w-fit h-12 px-6 rounded-full liquid-glass flex items-center justify-center mb-6">
+          <span class="font-heading italic text-white text-xl tracking-wide">voyage</span>
+        </div>
+        <p class="text-sm text-white/40 font-body font-light max-w-sm leading-relaxed">
+          Aetheria pioneers the next era of human space exploration. We design, build, and operate the vessels that carry humanity beyond our sky.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xs text-white/30 font-body uppercase tracking-widest mb-4">Navigation</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Voyages</a></li>
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Worlds</a></li>
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Innovation</a></li>
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Plan Launch</a></li>
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs text-white/30 font-body uppercase tracking-widest mb-4">Legal</h4>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Terms of Service</a></li>
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Safety Protocols</a></li>
+          <li><a href="#" class="text-sm text-white/60 hover:text-white font-body transition-colors">Media Kit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5">
+      <p class="text-xs text-white/20 font-body">© 2026 Aetheria Space Ventures. All rights reserved.</p>
+      <p class="text-xs text-white/20 font-body mt-2 md:mt-0">Designed for the next frontier.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+// ─── FadingVideo Component (vanilla JS) ───
+function setupFadingVideo(videoId) {
+  const video = document.getElementById(videoId);
+  if (!video) return;
+
+  let rafId = null;
+  let fadingOut = false;
+  const FADE_MS = 500;
+  const FADE_OUT_LEAD = 0.55;
+
+  function fadeTo(target, duration) {
+    if (rafId) cancelAnimationFrame(rafId);
+    const startOpacity = parseFloat(video.style.opacity) || 0;
+    const startTime = performance.now();
+    function animate(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      video.style.opacity = startOpacity + (target - startOpacity) * progress;
+      if (progress < 1) rafId = requestAnimationFrame(animate);
+    }
+    rafId = requestAnimationFrame(animate);
+  }
+
+  video.addEventListener('loadeddata', function() {
+    video.style.opacity = 0;
+    video.play();
+    fadeTo(1, FADE_MS);
+  });
+
+  video.addEventListener('timeupdate', function() {
+    if (!fadingOut && video.duration - video.currentTime <= FADE_OUT_LEAD && video.duration - video.currentTime > 0) {
+      fadingOut = true;
+      fadeTo(0, FADE_MS);
+    }
+  });
+
+  video.addEventListener('ended', function() {
+    video.style.opacity = 0;
+    setTimeout(function() {
+      video.currentTime = 0;
+      video.play();
+      fadingOut = false;
+      fadeTo(1, FADE_MS);
+    }, 100);
+  });
+}
+
+setupFadingVideo('hero-video');
+setupFadingVideo('cap-video');
+
+// ─── Navbar scroll behavior ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 50) {
+    navbar.style.top = '8px';
+  } else {
+    navbar.style.top = '16px';
+  }
+});
+
+// ─── Scroll reveal observer ───
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+
+// ─── Hero parallax & fade on scroll ───
+const heroContent = document.getElementById('hero-content');
+const heroVideo = document.getElementById('hero-video');
+window.addEventListener('scroll', function() {
+  const scrollY = window.scrollY;
+  if (heroVideo && scrollY < 600) {
+    heroVideo.parentElement.style.transform = 'translateX(-50%) translateY(' + (scrollY * 0.3) + 'px)';
+  }
+  if (heroContent && scrollY < 500) {
+    heroContent.style.opacity = 1 - (scrollY / 400);
+  }
+});
+
+// ─── Lenis Smooth Scroll ───
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  direction: 'vertical',
+  gestureDirection: 'vertical',
+  smooth: true,
+  mouseMultiplier: 1,
+  smoothTouch: false,
+  touchMultiplier: 2,
+  infinite: false,
+})
+
+function raf(time) {
+  lenis.raf(time)
+  requestAnimationFrame(raf)
+}
+requestAnimationFrame(raf)
+
+// ─── Custom Cursor & Magnetic Elements ───
+const cursorDot = document.getElementById('cursor-dot');
+const cursorRing = document.getElementById('cursor-ring');
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+let dotX = mouseX; let dotY = mouseY;
+let ringX = mouseX; let ringY = mouseY;
+
+window.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateCursor() {
+  // Dot follows instantly
+  dotX += (mouseX - dotX) * 0.5;
+  dotY += (mouseY - dotY) * 0.5;
+  cursorDot.style.transform = `translate(${dotX}px, ${dotY}px) translate(-50%, -50%)`;
+
+  // Ring lags slightly
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+
+  requestAnimationFrame(animateCursor);
+}
+requestAnimationFrame(animateCursor);
+
+// Hover states
+document.querySelectorAll('.interactable').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+// Magnetic Buttons
+document.querySelectorAll('.magnetic').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = `translate(0px, 0px)`;
+  });
+});
+</script>
+</body>
+</html>
